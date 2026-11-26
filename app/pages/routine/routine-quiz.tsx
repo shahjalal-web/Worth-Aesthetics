@@ -58,7 +58,7 @@ const CONCERN_LABEL: Record<string, string> = {
   dullness: "radiance",
   hydration: "hydration",
 };
-const STEP_LABEL: Record<string, string> = { Cleanser: "Cleanse", Serum: "Treat", Cream: "Seal" };
+const STEP_LABEL: Record<string, string> = { Cleanser: "Cleanse", Toner: "Prep", Serum: "Treat", Cream: "Seal" };
 
 type Pick = { product: ProductCardData; reason: string };
 
@@ -87,7 +87,7 @@ function score(p: ProductCardData, answers: Record<string, string>) {
   return { s, reason: reasons.join(" · ") || "A gentle everyday essential" };
 }
 
-/** Builds the routine by ritual step: essential = serum; duo = serum + cream; full = cleanser + serum + cream + one extra. */
+/** Builds the routine by ritual step: essential = serum; duo = serum + cream; full = cleanser + toner + serum + cream + one extra. */
 function buildRoutine(products: ProductCardData[], answers: Record<string, string>) {
   const ranked = products
     .filter((p) => p.variants.length && p.availableForSale)
@@ -99,14 +99,14 @@ function buildRoutine(products: ProductCardData[], answers: Record<string, strin
     if (hit) taken.add(hit.product.id);
     return hit;
   };
-  const plan = answers.depth === "essential" ? ["Serum"] : answers.depth === "duo" ? ["Serum", "Cream"] : ["Cleanser", "Serum", "Cream"];
+  const plan = answers.depth === "essential" ? ["Serum"] : answers.depth === "duo" ? ["Serum", "Cream"] : ["Cleanser", "Toner", "Serum", "Cream"];
   const picks = plan.map(best).filter(Boolean) as (typeof ranked)[number][];
   if (answers.depth === "ritual") {
     const extra = ranked.find((r) => ["Serum", "Cream"].includes(r.product.productType) && !taken.has(r.product.id) && r.s >= 3);
     if (extra) picks.push(extra);
   }
   // Nothing typed yet (e.g. new catalogue)? fall back to the best overall matches.
-  const routine: Pick[] = (picks.length ? picks : ranked.filter((r) => r.product.productType !== "Accessory").slice(0, plan.length)).map(
+  const routine: Pick[] = (picks.length ? picks : ranked.filter((r) => !["Accessory", "Hair & Scalp"].includes(r.product.productType)).slice(0, plan.length)).map(
     (r) => ({ product: r.product, reason: r.reason }),
   );
   const set = ranked.find((r) => r.product.productType === "Set" && r.s >= 3);

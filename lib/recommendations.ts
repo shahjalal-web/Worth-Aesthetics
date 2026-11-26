@@ -5,7 +5,8 @@ import type { ProductCardData } from "@/lib/shopify/types";
 export type Recommendation = { product: ProductCardData; reason: string };
 
 /** Core ritual steps — if the bag is missing one, we surface it first. */
-const RITUAL_STEPS = ["Cleanser", "Serum", "Cream"] as const;
+const RITUAL_STEPS = ["Cleanser", "Toner", "Serum", "Cream"] as const;
+const STEP_VERB: Record<(typeof RITUAL_STEPS)[number], string> = { Cleanser: "Cleanse", Toner: "Prep", Serum: "Treat", Cream: "Seal" };
 
 /**
  * "Pairs well with" for the cart drawer. Ranking, highest first:
@@ -22,6 +23,7 @@ export async function getBagRecommendations(
   const inBag = new Set(bag.map((b) => b.id));
   const bagTypes = new Set(bag.map((b) => b.productType).filter(Boolean));
   const missingSteps = RITUAL_STEPS.filter((t) => !bagTypes.has(t));
+  const bagHasHair = bagTypes.has("Hair & Scalp");
   const sources = bag.slice(0, 3);
 
   const [complementary, related, bestsellers] = await Promise.all([
@@ -54,11 +56,12 @@ export async function getBagRecommendations(
     if (bag.length && missingSteps.includes(type) && !boosted.has(type)) {
       boosted.add(type);
       entry.score += 3;
-      entry.reason = `Next step · ${type === "Cleanser" ? "Cleanse" : type === "Serum" ? "Treat" : "Seal"}`;
+      entry.reason = `Next step · ${STEP_VERB[type]}`;
     }
     // Bundles and accessories are rarely the best add-on to an existing bag.
     if (entry.product.productType === "Set" && bag.length) entry.score -= 1.5;
     if (entry.product.productType === "Accessory") entry.score -= 0.5;
+    if (entry.product.productType === "Hair & Scalp" && !bagHasHair) entry.score -= 1;
   }
 
   return [...pool.values()]

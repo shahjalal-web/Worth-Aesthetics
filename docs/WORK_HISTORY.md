@@ -26,6 +26,18 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 
 ---
 
+## Session 6 — 2026-11-26 (client's real product photos)
+- ✅ Client sent 19 photos (folder `../world asthetic product images`, outside the repo). Catalogue in `scripts/client-catalog.mts`; `scripts/prepare-client-media.mts` fits them to the 4:5 frame (white pad for packshots, edge-colour pad for infographics, centre-crop for photos) → `scripts/assets/client-products/` (git-ignored).
+- ✅ Live store (owner-approved) via `scripts/seed-client-products.mts` (idempotent, `--dry-run`, `--hide-demo`): Snap-8 Serum / NAD+ Serum / Face Cream got client photos (old placeholders detached, kept in Files) and packaging titles; **new**: GHK-Cu Peptide Regenerate Toner (Toner), GHK-Cu Copper Peptide Soap (Cleanser), Hair & Scalp Serum (11 images, tag `featured`) — placeholder prices, tag `tbc`.
+- ✅ 16 `demo` products → DRAFT (restorable). Storefront now shows 7 products.
+- ✅ New smart collections `cleansers`, `toners`, `hair-scalp` (seed-content.mts) + nav/footer links; mega-menu feature = Hair & Scalp Serum.
+- ✅ Home FeaturedSplit now = product tagged `featured` (copy from description + `worth.benefits`); Toner added as ritual step "Prep" (quiz + cart upsell); hair care not pushed as a skincare add-on.
+- ✅ Static fallbacks `public/placeholder/snap8-serum.jpg` / `firming-cream.jpg` replaced with client packshots.
+- ⏳ Push to `main` (Vercel) → show client. Client: real prices, full-res originals, body lotion / eye masks, claims on images 09–11 (see OPEN_QUESTIONS).
+- ℹ️ Group renderings (3, 9:16 posters with baked-in text) processed but not used yet — candidate for a "GHK-Cu collection" band after client feedback.
+
+---
+
 ## Session 5 — 2026-09-28
 - ✅ Domain live: **https://www.worthaesthetics.com** (apex → www 308, Vercel). Checkout: **checkout.worthaesthetics.com** (Shopify primary domain; `cart.checkoutUrl` now uses it). Sitemap + login redirect_uri already use www (NEXT_PUBLIC_SITE_URL set on Vercel).
 - ✅ Webhooks registered for https://www.worthaesthetics.com/api/revalidate (11 topics); signed test → 200. Old vercel.app subscriptions still exist (harmless duplicates — delete in Shopify admin if desired).

@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { NewsletterForm } from "@/components/layout/newsletter";
 import { siteConfig } from "@/lib/site-config";
-import type { ProductCardData } from "@/lib/shopify/types";
+import type { Product, ProductCardData } from "@/lib/shopify/types";
 
 /* ------------------------------------------------------------------ */
 /* Trust strip                                                        */
@@ -92,9 +92,9 @@ export function ProductRail({
  */
 export function ComingSoonRail() {
   const items = [
-    { title: "Snap-8 + GHK-Cu Face Serum", sub: "Acetyl Octapeptide-3 + Copper Tripeptide-1", size: "30 ML / 1.0 FL. OZ.", image: "/placeholder/snap8-serum.jpg", fit: "contain" },
+    { title: "Snap-8 + GHK-Cu Serum", sub: "Acetyl Octapeptide-3 + Copper Tripeptide-1", size: "30 ML / 1.0 FL. OZ.", image: "/placeholder/snap8-serum.jpg", fit: "contain" },
     { title: "NAD+ PDRN Serum", sub: "NAD+ · PDRN Complex", size: "50 ML / 1.75 FL. OZ.", image: "/placeholder/nad-pdrn-serum.jpg", fit: "cover" },
-    { title: "GHK-Cu Snap-8 Firming Cream", sub: "Copper Tripeptide-1 + Hyaluronic Acid", size: "50 G", image: "/placeholder/firming-cream.jpg", fit: "crop-bottom" },
+    { title: "Snap-8 + GHK-Cu Face Cream", sub: "Acetyl Octapeptide-3 + Copper Tripeptide-1", size: "50 G / 1.69 OZ.", image: "/placeholder/firming-cream.jpg", fit: "contain" },
     { title: "The Signature Pouch", sub: "Soft leather travel companion", size: "Accessory", image: "/placeholder/leather-pouch.jpg", fit: "cover" },
   ];
   return (
@@ -212,16 +212,27 @@ export function ScienceBand() {
 /* ------------------------------------------------------------------ */
 /* Featured product (split editorial)                                 */
 /* ------------------------------------------------------------------ */
-export function FeaturedSplit({ product }: { product?: ProductCardData }) {
+const FEATURED_FALLBACK = {
+  eyebrow: "The Treatment Ritual",
+  text: "Double-walled frosted glass, a hermetic seal and a dedicated spatula keep every application pristine — because luxury, done properly, is also hygienic.",
+  benefits: ["Rich, cushioning texture that melts into skin", "Helps skin look firmer and smoother", "Spatula application — no fingertips in the jar"],
+};
+
+/** Home feature: the Shopify product tagged `featured` — copy comes from its description + `worth.benefits`. */
+export function FeaturedSplit({ product }: { product?: Product }) {
   const href = product ? `/products/${product.handle}` : "/collections/creams-moisturizers";
+  const eyebrow = product?.tags.includes("new") ? "New arrival" : product ? "Featured" : FEATURED_FALLBACK.eyebrow;
+  const text = product?.description || FEATURED_FALLBACK.text;
+  const benefits = product?.meta.benefits.length ? product.meta.benefits.slice(0, 3) : FEATURED_FALLBACK.benefits;
+  const image = product?.featuredImage;
   return (
     <section className="py-20 md:py-28">
       <div className="container-wa grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative lg:col-span-6">
-          <div className="relative aspect-square overflow-hidden bg-surface">
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface sm:aspect-square">
             <Image
-              src={product?.featuredImage?.url ?? "/placeholder/black-jar.jpg"}
-              alt={product?.featuredImage?.altText ?? "Worth Aesthetics treatment jar with application spatula"}
+              src={image?.url ?? "/placeholder/black-jar.jpg"}
+              alt={image?.altText ?? product?.title ?? "Worth Aesthetics treatment jar with application spatula"}
               fill
               sizes="(min-width: 1024px) 48vw, 92vw"
               className="object-cover"
@@ -230,7 +241,7 @@ export function FeaturedSplit({ product }: { product?: ProductCardData }) {
           <div className="absolute -right-3 -bottom-3 -z-10 hidden size-full border border-accent/50 lg:block" aria-hidden />
         </Reveal>
         <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
-          <p className="eyebrow text-accent-ink">The Treatment Ritual</p>
+          <p className="eyebrow text-accent-ink">{eyebrow}</p>
           <h2 className="mt-5 text-[28px] leading-[1.15] font-light tracking-[0.06em] uppercase md:text-[38px]">
             {product?.title ?? "A cream worth"}{" "}
             {!product && <span className="serif-italic tracking-normal normal-case text-accent-ink">the ritual</span>}
@@ -238,16 +249,9 @@ export function FeaturedSplit({ product }: { product?: ProductCardData }) {
           {product?.meta.activeComplex && (
             <p className="serif-italic mt-3 text-xl text-muted">{product.meta.activeComplex}</p>
           )}
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted">
-            Double-walled frosted glass, a hermetic seal and a dedicated spatula keep every
-            application pristine — because luxury, done properly, is also hygienic.
-          </p>
+          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted">{text}</p>
           <ul className="mt-8 space-y-3 border-t border-line pt-8 text-[14px]">
-            {[
-              "Rich, cushioning texture that melts into skin",
-              "Helps skin look firmer and smoother",
-              "Spatula application — no fingertips in the jar",
-            ].map((b) => (
+            {benefits.map((b) => (
               <li key={b} className="flex gap-4">
                 <span className="mt-2.5 h-px w-5 shrink-0 bg-accent" aria-hidden />
                 {b}

@@ -13,7 +13,7 @@ import {
 } from "@/components/home/sections";
 import { ProductShowcase, type ShowcaseTab } from "@/components/home/product-showcase";
 import { OurStory, ShopByConcern } from "@/components/home/story-sections";
-import { getCollectionProducts, getHeroSlides, getLatestArticles, getProducts, getTestimonials } from "@/lib/shopify";
+import { getCollectionProducts, getHeroSlides, getLatestArticles, getProduct, getProducts, getTestimonials } from "@/lib/shopify";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -53,7 +53,12 @@ export default async function HomePage() {
   });
 
   const bestsellers = bestsellersCollection.products.length ? bestsellersCollection.products : allProducts;
-  const featured = allProducts.find((p) => p.handle === "ghk-cu-snap-8-firming-cream") ?? allProducts.find((p) => /cream/i.test(p.title));
+  // Featured split: the product tagged `featured` in Shopify (client-editable), else the face cream.
+  const featuredCard =
+    (await getProducts({ query: "tag:featured", first: 1 }))[0] ??
+    allProducts.find((p) => p.handle === "ghk-cu-snap-8-firming-cream") ??
+    allProducts.find((p) => /cream/i.test(p.title));
+  const featured = featuredCard ? await getProduct(featuredCard.handle) : undefined;
   const tabs: ShowcaseTab[] = [
     { id: "bestsellers", label: "Bestsellers", href: "/collections/bestsellers", products: bestsellers },
     { id: "new", label: "New", href: "/collections/new", products: newCollection.products },

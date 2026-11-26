@@ -5,7 +5,8 @@ Items the storefront currently shows as placeholders. Nothing here should be pre
 ## Brand & assets
 - [ ] **Official logo** as SVG. Currently an original interim mark (hexagon + molecular W) in `components/brand/logo.tsx`, `app/icon.svg`, `public/brand/logo.svg`.
 - [ ] **Neue Haas Grotesk web licence?** If not, we keep Inter as the substitute.
-- [ ] Final product photography (on white / alabaster, marble & travertine). Current images are mockups.
+- [ ] Final product photography — client photos received 2026-11-26 are WhatsApp-compressed (836px packshots, some 564px). Ask for the **original full-resolution files** (needed for PDP zoom).
+- [ ] Group renderings show a **GHK-Cu Body Lotion** and **GHK-Cu Eye Masks** — are these products available? (black jar with spatula = eye masks?)
 - [ ] Social media URLs (Instagram, TikTok, Facebook) and contact email.
 
 ## Commerce
@@ -13,7 +14,8 @@ Items the storefront currently shows as placeholders. Nothing here should be pre
 - [ ] **Dispatch time** (placeholder: "Orders placed before 1pm ET ship the same business day").
 - [ ] **Returns policy** (placeholder: "Unopened products … within 30 days"). Also add the policy text in Shopify → Settings → Policies.
 - [ ] Guarantee wording (if any).
-- [ ] Prices, compare-at prices, variants/sizes for every SKU.
+- [ ] Prices, compare-at prices, variants/sizes for every SKU. **Live placeholders:** Snap-8 Serum $68, NAD+ PDRN $88, Face Cream $78, Toner $54, Soap $28, Hair & Scalp Serum $64, Pouch $35.
+- [ ] Soap size label: packaging says "90g / 3 fl oz" — site shows "90 G / 3.17 OZ."
 - [ ] Black jar with spatula — which product is it? Size?
 - [ ] Leather pouch — sold as an accessory or gift-with-purchase?
 - [ ] Sets/bundles planned? Contents & pricing.
@@ -24,6 +26,8 @@ Items the storefront currently shows as placeholders. Nothing here should be pre
 - [ ] Label claims "Deep repair" on the Snap-8 serum mock-up — "repair" can read as a drug claim in the US; suggest "visibly smoother, firmer-looking skin".
 - [ ] PDRN source (e.g. salmon-derived?) for ingredient copy.
 - [ ] Full INCI lists per product.
+- [ ] **Hair & Scalp Serum images 09–11** (published at the owner's request): "Dermatologist Recommended", 90-day before/after "real results", "reactivating the hair growth cycle / regrowth". Need substantiation, or remove them (`CLAIM_REVIEW` in `scripts/client-catalog.mts`). Hair-growth claims make a product an OTC drug in the US.
+- [ ] Packaging wording "Heals and repairs skin" (toner), "Deep Repair", "Hair growth" — site copy deliberately uses cosmetic wording instead.
 
 ## Integrations
 - [ ] Contact-form inbox (Resend API key + destination email) or another provider.
