@@ -17,8 +17,10 @@ export const fallbackPolicies: Policy[] = [
     handle: "shipping-policy",
     title: "Shipping Policy",
     body: `
-<h2>Complimentary shipping</h2>
-<p>US orders over $${threshold} ship free. Below that, the shipping cost is shown clearly at checkout before you pay — never as a surprise.</p>
+<h2>Shipping rates</h2>
+<ul>${siteConfig.shippingRates.map((r) => `<li>${r.name} (${r.time}) — $${r.price.toFixed(2)}</li>`).join("")}<li>International — $${siteConfig.internationalShipping.toFixed(2)}</li></ul>
+${threshold ? `<p>US orders over $${threshold} ship free.</p>` : ""}
+<p>You choose your option at checkout and see the exact total before you pay — never a surprise.</p>
 <h2>Dispatch times</h2>
 <p>${siteConfig.dispatchText}</p>
 <h2>Delivery estimates</h2>
@@ -26,7 +28,7 @@ export const fallbackPolicies: Policy[] = [
 <h2>Tracking</h2>
 <p>You'll receive a confirmation email with a tracking link the moment your order leaves us. Signed-in clients can also follow every order from <a href="/account/orders">their account</a>.</p>
 <h2>Where we ship</h2>
-<p>We currently ship within the United States.</p>
+<p>We ship across the United States and internationally.</p>
 ${interimNote}`,
   },
   {

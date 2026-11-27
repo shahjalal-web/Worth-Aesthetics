@@ -36,7 +36,7 @@ const COLLECTIONS: CollectionSeed[] = [
 ];
 
 const ANNOUNCEMENTS = [
-  `Complimentary US shipping on orders over $${process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 75}`,
+  "US shipping from $9.99 · Express available",
   "Secure checkout with Shop Pay, Apple Pay & Google Pay",
 ];
 

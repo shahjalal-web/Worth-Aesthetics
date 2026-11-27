@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { ArticleCard as ArticleCardData, Testimonial } from "@/lib/shopify/types";
-import { siteConfig } from "@/lib/site-config";
+import { shippingSummary, siteConfig } from "@/lib/site-config";
 
 /* ------------------------------------------------------------------ */
 /* Brand statement                                                    */
@@ -131,8 +131,10 @@ export function JournalRail({ articles }: { articles: ArticleCardData[] }) {
 export function BenefitsGrid() {
   const items = [
     {
-      title: "Complimentary shipping",
-      text: `On every US order over $${siteConfig.freeShippingThreshold}.`,
+      title: siteConfig.freeShippingThreshold ? "Complimentary shipping" : "Fast, tracked delivery",
+      text: siteConfig.freeShippingThreshold
+        ? `On every US order over $${siteConfig.freeShippingThreshold}.`
+        : `${shippingSummary()}, with FedEx 2nd Day and Overnight options.`,
       href: "/pages/faq#orders-shipping",
       cta: "Shipping details",
     },

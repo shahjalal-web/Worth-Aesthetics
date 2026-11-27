@@ -72,7 +72,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
       )}
       onMouseLeave={scheduleClose}
     >
-      <div className="container-wa grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-[76px]">
+      <div className="container-wa grid h-[72px] grid-cols-[1fr_auto_1fr] items-center md:h-[96px]">
         {/* Left: nav (desktop) / menu (mobile) */}
         <div className="flex items-center">
           <button

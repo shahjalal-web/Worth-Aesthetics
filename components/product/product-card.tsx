@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sisterBrand } from "@/lib/brands";
 import type { ProductCardData } from "@/lib/shopify/types";
 import { cn, savingsPercent } from "@/lib/utils";
 import { ProductImage } from "./product-image";
@@ -30,6 +31,7 @@ export function ProductCard({
   className?: string;
 }) {
   const href = `/products/${product.handle}`;
+  const brand = sisterBrand(product.tags);
   const [first, second] = product.images;
   const primary = product.featuredImage ?? first;
   const hover = second && second.url !== primary?.url ? second : null;
@@ -38,6 +40,11 @@ export function ProductCard({
     <article className={cn("group relative flex h-full flex-col", className)}>
       <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-surface">
         <ProductBadge product={product} />
+        {brand && (
+          <span className="absolute top-3 right-3 z-10 bg-bg/95 px-2.5 py-1.5 font-display text-[9px] font-medium tracking-[0.16em] text-accent-ink uppercase backdrop-blur-sm">
+            {brand.name}
+          </span>
+        )}
         <ProductImage
           image={primary}
           alt={product.title}

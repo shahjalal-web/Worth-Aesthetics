@@ -15,6 +15,7 @@ import { ProductShowcase, type ShowcaseTab } from "@/components/home/product-sho
 import { OurStory, ShopByConcern } from "@/components/home/story-sections";
 import { getCollectionProducts, getHeroSlides, getLatestArticles, getProduct, getProducts, getTestimonials } from "@/lib/shopify";
 import { siteConfig } from "@/lib/site-config";
+import { HOUSE_BRAND_QUERY } from "@/lib/brands";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name} — Clinical Peptide Skincare` },
@@ -36,7 +37,7 @@ export default async function HomePage() {
       getCollectionProducts({ handle: "bestsellers", first: 12 }),
       getCollectionProducts({ handle: "new", first: 12 }),
       getCollectionProducts({ handle: "sets", first: 12 }),
-      getProducts({ sortKey: "BEST_SELLING", first: 12 }),
+      getProducts({ sortKey: "BEST_SELLING", first: 12, query: HOUSE_BRAND_QUERY }),
       getTestimonials(),
       getLatestArticles(3),
       Promise.all(CONCERNS.map((c) => getCollectionProducts({ handle: c.handle, first: 12 }))),

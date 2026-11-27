@@ -4,7 +4,7 @@
  * cosmetic language ("look of", "appearance", "visibly") — see CLAUDE.md §9.
  */
 import type { FaqItem, Ingredient } from "@/lib/shopify/types";
-import { siteConfig } from "@/lib/site-config";
+import { shippingRateList, siteConfig } from "@/lib/site-config";
 
 export const fallbackIngredients: Ingredient[] = [
   {
@@ -68,8 +68,8 @@ export const fallbackFaq: FaqItem[] = [
   // Orders & shipping
   {
     category: "Orders & Shipping",
-    question: "Do you offer free shipping?",
-    answer: `Yes — US orders over $${siteConfig.freeShippingThreshold} ship complimentary. The exact shipping cost for smaller orders is shown at checkout before you pay.`,
+    question: "How much is shipping?",
+    answer: `US orders: ${shippingRateList()}. International orders ship for a flat $${siteConfig.internationalShipping.toFixed(2)}. You choose your option at checkout and see the exact total before you pay.`,
   },
   {
     category: "Orders & Shipping",

@@ -30,7 +30,7 @@ export default async function IngredientsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "The Science", href: "/pages/science" }, { label: "Ingredients" }]}
       />
 
-      <nav aria-label="Jump to letter" className="sticky top-16 z-20 border-b border-line bg-bg/95 backdrop-blur md:top-[76px]">
+      <nav aria-label="Jump to letter" className="sticky top-[72px] z-20 border-b border-line bg-bg/95 backdrop-blur md:top-[96px]">
         <ul className="container-wa no-scrollbar flex gap-1 overflow-x-auto py-3">
           {letters.map((l) => (
             <li key={l}>

@@ -8,11 +8,22 @@ export const siteConfig = {
   tagline: "Clinical peptide science. Understated luxury.",
   description:
     "Peptide skincare formulated with clinical precision — Snap-8, GHK-Cu, NAD+ and PDRN serums and creams for visibly firmer, smoother-looking skin.",
-  /** USD. TBC with client. */
-  freeShippingThreshold: Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 75),
+  /**
+   * Free-shipping threshold in USD, or null = no free shipping (client's rates have none, 2026-11-27).
+   * A number brings back the cart progress bar and "free over $X" messaging everywhere —
+   * add the matching free rate in Shopify → Settings → Shipping and delivery first.
+   */
+  freeShippingThreshold: null as number | null,
+  /** Client's flat rates (2026-11-27). Must mirror Shopify → Settings → Shipping and delivery. */
+  shippingRates: [
+    { name: "USPS", time: "3–8 days", price: 9.99 },
+    { name: "FedEx 2nd Day Air", time: "2–3 days", price: 14.99 },
+    { name: "Overnight", time: "1–2 days", price: 49.99 },
+  ],
+  internationalShipping: 49.99,
   /** Fallback announcement lines until an `announcement` metaobject exists. */
   announcements: [
-    `Complimentary US shipping on orders over $${process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 75}`,
+    "US shipping from $9.99 · Express available",
     "Secure checkout with Shop Pay, Apple Pay & Google Pay",
   ],
   social: {
@@ -27,7 +38,21 @@ export const siteConfig = {
   dispatchText: "Orders placed before 1pm ET ship the same business day.",
   /** TBC: confirm returns window with client. */
   returnsText: "Unopened products may be returned within 30 days of delivery.",
-} as const;
+};
+
+const usd = (n: number) => `$${n.toFixed(2)}`;
+
+/** One-line shipping message: the free-shipping line when a threshold is set, else "from $9.99". */
+export function shippingSummary(): string {
+  const t = siteConfig.freeShippingThreshold;
+  if (t) return `Free US shipping on orders over $${t}`;
+  return `US shipping from ${usd(Math.min(...siteConfig.shippingRates.map((r) => r.price)))}`;
+}
+
+/** "USPS (3–8 days) $9.99 · FedEx 2nd Day Air (2–3 days) $14.99 · …" */
+export function shippingRateList(): string {
+  return siteConfig.shippingRates.map((r) => `${r.name} (${r.time}) ${usd(r.price)}`).join(" · ");
+}
 
 export type NavLink = { label: string; href: string; description?: string };
 export type NavGroup = { title: string; links: NavLink[] };
@@ -56,7 +81,6 @@ export const mainNav: NavItem[] = [
             { label: "Serums", href: "/collections/serums" },
             { label: "Creams & Moisturizers", href: "/collections/creams-moisturizers" },
             { label: "Hair & Scalp", href: "/collections/hair-scalp" },
-            { label: "Sets & Rituals", href: "/collections/sets" },
             { label: "Accessories", href: "/collections/accessories" },
           ],
         },
@@ -68,6 +92,7 @@ export const mainNav: NavItem[] = [
             { label: "Build Your Routine", href: "/pages/routine" },
             { label: "Ingredient Glossary", href: "/pages/ingredients" },
             { label: "The Journal", href: "/blogs/journal" },
+            { label: "Treasure Coast Peptides", href: "/collections/treasure-coast-peptides" },
           ],
         },
       ],
@@ -103,7 +128,8 @@ export const mainNav: NavItem[] = [
       },
     },
   },
-  { label: "Sets", href: "/collections/sets" },
+  // "Sets" returns here once real sets exist (the demo sets were hidden 2026-11-26).
+  { label: "New", href: "/collections/new" },
   { label: "Science", href: "/pages/science" },
   { label: "About", href: "/pages/about" },
 ];
@@ -118,7 +144,7 @@ export const footerNav: NavGroup[] = [
       { label: "Serums", href: "/collections/serums" },
       { label: "Creams", href: "/collections/creams-moisturizers" },
       { label: "Hair & Scalp", href: "/collections/hair-scalp" },
-      { label: "Sets", href: "/collections/sets" },
+      { label: "Treasure Coast Peptides", href: "/collections/treasure-coast-peptides" },
       { label: "Accessories", href: "/collections/accessories" },
     ],
   },

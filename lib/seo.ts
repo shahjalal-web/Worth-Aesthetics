@@ -1,3 +1,4 @@
+import { sisterBrand } from "./brands";
 import type { FaqItem, Product } from "./shopify/types";
 import { siteConfig } from "./site-config";
 import { absoluteUrl } from "./utils";
@@ -15,7 +16,7 @@ export function productJsonLd(product: Product) {
     name: product.title,
     description: product.description,
     image: product.images.map((i) => i.url),
-    brand: { "@type": "Brand", name: siteConfig.name },
+    brand: { "@type": "Brand", name: sisterBrand(product.tags)?.name ?? siteConfig.name },
     url,
     offers: product.variants.map((v) => ({
       "@type": "Offer",

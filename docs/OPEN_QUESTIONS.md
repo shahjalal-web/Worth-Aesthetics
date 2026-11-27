@@ -10,11 +10,12 @@ Items the storefront currently shows as placeholders. Nothing here should be pre
 - [ ] Social media URLs (Instagram, TikTok, Facebook) and contact email.
 
 ## Commerce
-- [ ] **Free-shipping threshold** (placeholder: **$75**).
+- [x] Free shipping: none (client rates 2026-11-27). Rates: USPS $9.99, FedEx 2nd Day $14.99, Overnight $49.99, International $49.99.
 - [ ] **Dispatch time** (placeholder: "Orders placed before 1pm ET ship the same business day").
 - [ ] **Returns policy** (placeholder: "Unopened products … within 30 days"). Also add the policy text in Shopify → Settings → Policies.
 - [ ] Guarantee wording (if any).
 - [ ] Prices, compare-at prices, variants/sizes for every SKU. **Live placeholders:** Snap-8 Serum $68, NAD+ PDRN $88, Face Cream $78, Toner $54, Soap $28, Hair & Scalp Serum $64, Pouch $35.
+- [ ] Treasure Coast Peptides prices (placeholders $45 / $42), INCI, and whether to add a brand logo/banner to its collection page.
 - [ ] Soap size label: packaging says "90g / 3 fl oz" — site shows "90 G / 3.17 OZ."
 - [ ] Black jar with spatula — which product is it? Size?
 - [ ] Leather pouch — sold as an accessory or gift-with-purchase?
@@ -26,7 +27,7 @@ Items the storefront currently shows as placeholders. Nothing here should be pre
 - [ ] Label claims "Deep repair" on the Snap-8 serum mock-up — "repair" can read as a drug claim in the US; suggest "visibly smoother, firmer-looking skin".
 - [ ] PDRN source (e.g. salmon-derived?) for ingredient copy.
 - [ ] Full INCI lists per product.
-- [ ] **Hair & Scalp Serum images 09–11** (published at the owner's request): "Dermatologist Recommended", 90-day before/after "real results", "reactivating the hair growth cycle / regrowth". Need substantiation, or remove them (`CLAIM_REVIEW` in `scripts/client-catalog.mts`). Hair-growth claims make a product an OTC drug in the US.
+- [x] ~~Hair & Scalp Serum images 09–11~~ removed at the client's request 2026-11-27. Was: "Dermatologist Recommended", 90-day before/after "real results", "reactivating the hair growth cycle / regrowth". Need substantiation, or remove them (`CLAIM_REVIEW` in `scripts/client-catalog.mts`). Hair-growth claims make a product an OTC drug in the US.
 - [ ] Packaging wording "Heals and repairs skin" (toner), "Deep Repair", "Hair growth" — site copy deliberately uses cosmetic wording instead.
 
 ## Integrations

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { sisterBrand } from "@/lib/brands";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { MolecularDivider } from "@/components/brand/molecular";
@@ -15,7 +16,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLd, productJsonLd } from "@/lib/seo";
 import { getLatestArticles, getProduct, getProductHandles, getProductRecommendations } from "@/lib/shopify";
 import { JournalRail } from "@/components/home/more-sections";
 import type { Product } from "@/lib/shopify/types";
-import { siteConfig } from "@/lib/site-config";
+import { shippingRateList, shippingSummary, siteConfig } from "@/lib/site-config";
 
 export async function generateStaticParams() {
   const handles = await getProductHandles();
@@ -52,6 +53,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
   if (!product) notFound();
 
   const { meta } = product;
+  const brand = sisterBrand(product.tags);
   const variant = product.variants[0];
 
   return (
@@ -62,7 +64,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
         dangerouslySetInnerHTML={jsonLd(
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Shop All", path: "/collections/shop-all" },
+            brand ? { name: brand.name, path: brand.collection } : { name: "Shop All", path: "/collections/shop-all" },
             { name: product.title, path: `/products/${product.handle}` },
           ]),
         )}
@@ -89,7 +91,9 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link href="/collections/shop-all" className="hover:text-fg">Shop</Link>
+              <Link href={brand?.collection ?? "/collections/shop-all"} className="hover:text-fg">
+                {brand?.name ?? "Shop"}
+              </Link>
             </li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="truncate text-fg">{product.title}</li>
@@ -102,7 +106,17 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
           </div>
 
           <div className="lg:col-span-5">
-            {meta.badge && <p className="eyebrow text-accent-ink">{meta.badge}</p>}
+            {(brand || meta.badge) && (
+              <p className="eyebrow text-accent-ink">
+                {brand && (
+                  <Link href={brand.collection} className="underline-offset-4 hover:underline">
+                    {brand.name}
+                  </Link>
+                )}
+                {brand && meta.badge && " · "}
+                {meta.badge}
+              </p>
+            )}
             <h1 className="mt-3 text-[26px] leading-[1.2] font-light tracking-[0.08em] uppercase md:text-[34px]">
               {product.title}
             </h1>
@@ -119,7 +133,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
             <div className="mt-6 space-y-2 text-[13px] text-muted">
               <p className="flex items-center gap-2.5">
                 <TruckIcon className="size-4 text-accent" />
-                Free US shipping on orders over ${siteConfig.freeShippingThreshold}. {siteConfig.dispatchText}
+                {shippingSummary()} · FedEx 2nd Day &amp; Overnight available. {siteConfig.dispatchText}
               </p>
               <p>
                 Pay in full or in installments with <span className="text-fg">Shop Pay</span>. Apple Pay, Google
@@ -169,7 +183,8 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[handle]">, 
               )}
               <AccordionItem title="Shipping & returns">
                 <p>
-                  Complimentary US shipping on orders over ${siteConfig.freeShippingThreshold}. {siteConfig.dispatchText}{" "}
+                  US shipping: {shippingRateList()}. International ${siteConfig.internationalShipping.toFixed(2)}.{" "}
+                  {siteConfig.dispatchText}{" "}
                   {siteConfig.returnsText}{" "}
                   <Link href="/policies/refund-policy" className="text-fg underline decoration-accent underline-offset-4">
                     Read our returns policy

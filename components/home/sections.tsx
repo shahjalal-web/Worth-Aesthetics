@@ -16,7 +16,9 @@ import type { Product, ProductCardData } from "@/lib/shopify/types";
 export function TrustStrip() {
   const items = [
     { icon: MoleculeIcon, title: "Peptide-powered", text: "Multi-peptide complexes in every formula" },
-    { icon: TruckIcon, title: "Complimentary shipping", text: `On US orders over $${siteConfig.freeShippingThreshold}` },
+    siteConfig.freeShippingThreshold
+      ? { icon: TruckIcon, title: "Complimentary shipping", text: `On US orders over $${siteConfig.freeShippingThreshold}` }
+      : { icon: TruckIcon, title: "Fast US delivery", text: "USPS, FedEx 2nd Day Air & Overnight" },
     { icon: LockIcon, title: "Secure checkout", text: "Shop Pay, Apple Pay, Google Pay & PayPal" },
     { icon: SparkIcon, title: "Considered luxury", text: "Frosted glass & soft-touch cartons" },
   ];

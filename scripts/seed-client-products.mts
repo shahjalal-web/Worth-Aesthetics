@@ -129,7 +129,7 @@ try {
             title: p.title,
             handle: p.handle,
             productType: p.productType,
-            vendor: "Worth Aesthetics",
+            vendor: p.vendor ?? "Worth Aesthetics",
             descriptionHtml: p.descriptionHtml,
             tags: p.tags,
             status: "ACTIVE",

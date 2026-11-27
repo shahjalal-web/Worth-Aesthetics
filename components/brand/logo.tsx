@@ -39,8 +39,9 @@ export function LogoStacked({ className, title = "Worth Aesthetics" }: { classNa
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)} role="img" aria-label="Worth Aesthetics">
-      <LogoMark className={compact ? "h-8 w-auto" : "h-9 w-auto md:h-10"} />
-      <Wordmark className={compact ? "h-5.5 w-auto" : "h-6 w-auto md:h-7"} />
+      {/* Header size enlarged at the client's request (2026-11-27). */}
+      <LogoMark className={compact ? "h-8 w-auto" : "h-10 w-auto md:h-14"} />
+      <Wordmark className={compact ? "h-5.5 w-auto" : "h-7 w-auto md:h-10"} />
     </span>
   );
 }

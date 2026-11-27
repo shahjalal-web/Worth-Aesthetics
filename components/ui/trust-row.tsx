@@ -10,7 +10,10 @@ import { LockIcon, ReturnIcon, TruckIcon } from "./icons";
 export function TrustRow({ className, compact = false }: { className?: string; compact?: boolean }) {
   const items = [
     { icon: LockIcon, label: "Secure checkout" },
-    { icon: TruckIcon, label: `Free US shipping $${siteConfig.freeShippingThreshold}+` },
+    {
+      icon: TruckIcon,
+      label: siteConfig.freeShippingThreshold ? `Free US shipping $${siteConfig.freeShippingThreshold}+` : "Fast US delivery",
+    },
     { icon: ReturnIcon, label: "Easy returns" }, // TBC: confirm returns policy
   ];
   return (

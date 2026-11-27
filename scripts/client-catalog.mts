@@ -27,6 +27,8 @@ export type ProductSeed = {
   handle: string;
   /** true = product already exists in Shopify (created by seed-products.mts) — only media/title/meta are refreshed. */
   existing: boolean;
+  /** Defaults to "Worth Aesthetics". Sister brands also carry a `brand:<slug>` tag (lib/brands.ts). */
+  vendor?: string;
   title: string;
   productType: string;
   tags: string[];
@@ -168,17 +170,74 @@ export const CLIENT_PRODUCTS: ProductSeed[] = [
       { src: W("1.24.07 AM (6)"), out: "hair-serum-06.jpg", fit: "pad-edge", alt: "Botanical blend: caffeine, rosemary and camellia leaf extracts" },
       { src: W("1.24.07 AM"), out: "hair-serum-07.jpg", fit: "pad-edge", alt: "How to apply: dropper to scalp, massage in, leave in daily" },
       { src: W("1.24.07 AM (1)"), out: "hair-serum-08.jpg", fit: "pad-edge", alt: "Formulation standards: lab-tested, botanical actives, made for daily use" },
-      // 09–11 carry strong claims (see CLAIM_REVIEW) — uploaded at the owner's request (2026-11-26).
-      { src: W("1.24.06 AM (6)"), out: "hair-serum-09.jpg", fit: "pad-edge", alt: "Woman holding the Hair & Scalp Serum dropper bottle beside its gold carton" },
-      { src: W("1.24.06 AM (8)"), out: "hair-serum-10.jpg", fit: "pad-edge", alt: "Illustration of the hair cycle: resting, awakening and active phases" },
-      { src: W("1.24.06 AM (7)"), out: "hair-serum-11.jpg", fit: "pad-edge", alt: "Part line before and after 90 days of daily Hair & Scalp Serum use" },
+    ],
+  },
+
+  /* ---- Treasure Coast Peptides — the client's sister brand (2026-11-27). Own collection page;
+          kept out of Worth Aesthetics' rails, quiz and upsells via the `brand:treasure-coast` tag. ---- */
+  {
+    handle: "treasure-coast-ghk-cu-copper-peptide-serum",
+    existing: false,
+    vendor: "Treasure Coast Peptides",
+    title: "GHK-Cu Copper Peptide Serum",
+    productType: "Serum",
+    tags: ["brand:treasure-coast", "tbc"],
+    price: "45.00",
+    descriptionHtml:
+      "<p>A copper peptide face serum from Treasure Coast Peptides. Its lightweight texture absorbs quickly to help skin look firmer, smoother and more resilient. Suitable for morning and evening use.</p>",
+    meta: {
+      subtitle: "Copper peptide face serum",
+      active_complex: "Copper Tripeptide-1",
+      size_label: "30 ML / 1.0 FL. OZ.",
+      benefits: ["Helps skin look firmer and more elastic", "Softens the look of fine lines", "Lightweight, fast-absorbing"],
+      skin_types: ["All skin types"],
+      how_to_use: howTo(
+        "Wash and dry your face. Apply 2–3 drops to clean palms and press into face and neck with your fingertips until fully absorbed. Use morning and evening.",
+      ),
+    },
+    media: [
+      {
+        src: "WhatsApp Image 2026-11-26 at 10.32.29 PM.jpeg",
+        out: "tcp-ghk-cu-serum-01.jpg",
+        fit: "pad-white",
+        alt: "Treasure Coast Peptides GHK-Cu Copper Peptide Serum blue dropper bottle with its white carton",
+      },
+    ],
+  },
+  {
+    handle: "treasure-coast-snap-8-peptide-serum-booster",
+    existing: false,
+    vendor: "Treasure Coast Peptides",
+    title: "Snap-8 Peptide Serum Booster",
+    productType: "Serum",
+    tags: ["brand:treasure-coast", "tbc"],
+    price: "42.00",
+    descriptionHtml:
+      "<p>A Snap-8 peptide booster from Treasure Coast Peptides, made to soften the look of expression lines. Smooth it over areas with fine lines before your usual skincare.</p>",
+    meta: {
+      subtitle: "Expression-line peptide booster",
+      active_complex: "Acetyl Octapeptide-3",
+      size_label: "30 ML / 1.0 FL. OZ.",
+      benefits: ["Softens the look of expression lines", "Helps skin look smoother and tighter", "Layers under your usual skincare"],
+      skin_types: ["All skin types"],
+      how_to_use: howTo(
+        "Wash and dry the areas you'll treat. Massage a small amount into fine lines and expression lines and let it absorb before your other skincare. Use twice daily, morning and evening.",
+      ),
+    },
+    media: [
+      {
+        src: "WhatsApp Image 2026-11-26 at 10.32.29 PM (1).jpeg",
+        out: "tcp-snap-8-booster-01.jpg",
+        fit: "pad-white",
+        alt: "Treasure Coast Peptides Snap-8 Peptide Serum Booster white bottle with bamboo cap and teal carton",
+      },
     ],
   },
 ];
 
 /**
- * Images whose claims need client substantiation (CLAUDE.md §9). The owner chose to publish them
- * anyway (2026-11-26); listed so they are easy to pull if the client cannot back them up.
+ * Held back: claims need substantiation (CLAUDE.md §9). Published 2026-11-26, then REMOVED at the
+ * client's request 2026-11-27 (detached from the product; files kept in Admin → Content → Files).
  */
 export const CLAIM_REVIEW = [
   { out: "hair-serum-09.jpg", claim: '"Dermatologist Recommended" + "clinically formulated … restore hair density"' },

@@ -16,13 +16,23 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 ```
 
 **Next up (in order):**
-0. ⏳ Client (message sent): design feedback, buy a domain, set sales tax + shipping rates, enable payment providers (Settings → Payments). Then: connect domain, update Customer Account URIs + NEXT_PUBLIC_SITE_URL + webhooks to the new domain.
+0. ⏳ Client — **still no reply as of 2026-11-26** to the earlier request: (1) design feedback desktop + mobile, (2) Settings → Payments (Shopify Payments, Apple/Google/Shop Pay, PayPal), (3) sales tax + shipping rates (or send them), (4) final product names/prices/descriptions/ingredients/photos, (5) optional Resend API key + inbox for contact-form emails. Domain is done (www.worthaesthetics.com). Payments/tax/shipping block a real launch.
 1. ⏳ Owner: Shopify admin → Sales channels → Headless → storefront → Customer Account API → Application setup: callback `https://worth-aesthetics.vercel.app/account/authorize`, JavaScript origin `https://worth-aesthetics.vercel.app`, logout `https://worth-aesthetics.vercel.app/`. Vercel env `NEXT_PUBLIC_SITE_URL=https://worth-aesthetics.vercel.app` → redeploy. Then test login → order history.
 2. ✅ Webhooks registered for worth-aesthetics.vercel.app (re-run with the final domain later).
 3. ⏳ Owner: Settings → Policies → "Create from template" for Refund / Shipping / Terms (interim summaries show until then).
 4. ⏳ Rename store "My Store" → "Worth Aesthetics" (shows on checkout); place a test order (Bogus gateway).
 5. ⏳ Search & Discovery filters for `worth.skin_concerns` / `worth.skin_types`.
 6. ⏳ Client items in `docs/OPEN_QUESTIONS.md`.
+
+---
+
+## Session 7 — 2026-11-27 (client feedback round)
+- ✅ Client: payments + tax done. **Shipping rates** (USPS 3–8 days $9.99 · FedEx 2nd Day Air 2–3 days $14.99 · Overnight 1–2 days $49.99 · International $49.99) — owner enters them in Shopify admin (app has no `write_shipping` scope).
+- ✅ **Free shipping removed** everywhere (client's rates have none): `siteConfig.freeShippingThreshold = null` (+ `shippingRates`, `shippingSummary()`, `shippingRateList()`); cart shows "US shipping from $9.99" instead of the progress bar; PDP, trust strip, benefits, FAQ, shipping-policy fallback updated. Shopify announcement + FAQ metaobjects updated via `scripts/update-shipping-copy.mts`. Setting a number in the config restores all free-shipping UI.
+- ✅ Hair & Scalp Serum: 3 claim images (dermatologist / regrowth / 90-day before-after) **detached** at the client's request (files kept).
+- ✅ Header logo enlarged (mark 56px / wordmark 40px on desktop; header 96px).
+- ✅ **Sister brand Treasure Coast Peptides**: 2 products (GHK-Cu Copper Peptide Serum $45, Snap-8 Peptide Serum Booster $42 — placeholder prices, tag `tbc`), vendor + tag `brand:treasure-coast`. Own collection `/collections/treasure-coast-peptides`; Worth collections got a `vendor ≠` rule (`scripts/setup-sister-brands.mts`); excluded from home rails, quiz, upsells (`lib/brands.ts`). Brand badge on cards, brand eyebrow + breadcrumb on PDP, JSON-LD brand.
+- ✅ Nav: empty "Sets" replaced by "New" (demo sets hidden); Sets removed from mega menu/footer until real sets exist.
 
 ---
 

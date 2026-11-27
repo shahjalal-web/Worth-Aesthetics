@@ -1,6 +1,7 @@
 import "server-only";
 import { getCollectionProducts, getProductRecommendations, getProducts } from "@/lib/shopify";
 import type { ProductCardData } from "@/lib/shopify/types";
+import { HOUSE_BRAND_QUERY, isHouseBrand } from "@/lib/brands";
 
 export type Recommendation = { product: ProductCardData; reason: string };
 
@@ -30,13 +31,13 @@ export async function getBagRecommendations(
     Promise.all(sources.map((b) => getProductRecommendations(b.id, "COMPLEMENTARY").catch(() => []))),
     Promise.all(sources.map((b) => getProductRecommendations(b.id, "RELATED").catch(() => []))),
     getCollectionProducts({ handle: "bestsellers", first: 12 })
-      .then((r) => (r.products.length ? r.products : getProducts({ sortKey: "BEST_SELLING", first: 12 })))
+      .then((r) => (r.products.length ? r.products : getProducts({ sortKey: "BEST_SELLING", first: 12, query: HOUSE_BRAND_QUERY })))
       .catch(() => [] as ProductCardData[]),
   ]);
 
   const pool = new Map<string, { product: ProductCardData; score: number; reason: string }>();
   const consider = (product: ProductCardData, score: number, reason: string) => {
-    if (inBag.has(product.id) || !product.availableForSale) return;
+    if (inBag.has(product.id) || !product.availableForSale || !isHouseBrand(product)) return;
     const current = pool.get(product.id);
     if (!current) pool.set(product.id, { product, score, reason });
     else if (score > 0) {

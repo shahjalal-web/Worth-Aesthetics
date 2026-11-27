@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { getProducts } from "@/lib/shopify";
+import { HOUSE_BRAND_QUERY } from "@/lib/brands";
 import { RoutineQuiz } from "./routine-quiz";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RoutinePage() {
-  const products = await getProducts({ first: 50 });
+  const products = await getProducts({ first: 50, query: HOUSE_BRAND_QUERY });
   return (
     <>
       <PageHero
