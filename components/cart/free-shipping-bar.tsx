@@ -35,7 +35,7 @@ export function FreeShippingBar({ subtotal, compact = false }: { subtotal: Money
         )}
       </p>
       <div
-        className="relative h-[2px] w-full overflow-hidden bg-line"
+        className="relative h-0.5 w-full overflow-hidden bg-line"
         role="progressbar"
         aria-label="Progress toward free shipping"
         aria-valuemin={0}
@@ -43,7 +43,7 @@ export function FreeShippingBar({ subtotal, compact = false }: { subtotal: Money
         aria-valuenow={Math.min(current, threshold)}
       >
         <div
-          className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-500 ease-(--ease-luxe)"
+          className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-500 ease-luxe"
           style={{ width: `${progress * 100}%` }}
         />
       </div>

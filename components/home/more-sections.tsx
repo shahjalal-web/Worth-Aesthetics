@@ -15,8 +15,8 @@ export function BrandStatement() {
   return (
     <section className="py-20 md:py-28">
       <Reveal className="container-wa max-w-4xl text-center">
-        <MolecularDivider className="mx-auto mb-10 max-w-[200px]" />
-        <p className="text-[24px] leading-[1.5] font-light tracking-[0.02em] md:text-[34px]">
+        <MolecularDivider className="mx-auto mb-10 max-w-50" />
+        <p className="text-[24px] leading-normal font-light tracking-[0.02em] md:text-[34px]">
           Where clinical peptide biochemistry meets <span className="serif-italic text-accent-ink">understated luxury</span> —
           formulas you can trust, rituals you will look forward to.
         </p>
@@ -31,7 +31,7 @@ export function BrandStatement() {
 export function QuizCta() {
   return (
     <section className="relative overflow-hidden bg-bg-soft py-20 md:py-28">
-      <MolecularLattice className="pointer-events-none absolute top-1/2 -left-24 w-[420px] -translate-y-1/2 opacity-40" />
+      <MolecularLattice className="pointer-events-none absolute top-1/2 -left-24 w-105 -translate-y-1/2 opacity-40" />
       <div className="container-wa relative grid items-center gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-6">
           <p className="eyebrow text-accent-ink">Build your routine</p>

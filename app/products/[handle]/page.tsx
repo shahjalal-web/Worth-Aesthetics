@@ -313,7 +313,7 @@ function RailSkeleton() {
 function PdpSkeleton() {
   return (
     <div className="container-wa grid gap-10 pt-16 pb-24 lg:grid-cols-12 lg:gap-14">
-      <div className="aspect-[4/5] animate-pulse bg-surface lg:col-span-7" />
+      <div className="aspect-4/5 animate-pulse bg-surface lg:col-span-7" />
       <div className="space-y-4 lg:col-span-5">
         <div className="h-8 w-3/4 animate-pulse bg-surface" />
         <div className="h-5 w-1/2 animate-pulse bg-surface" />

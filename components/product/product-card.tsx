@@ -38,7 +38,7 @@ export function ProductCard({
 
   return (
     <article className={cn("group relative flex h-full flex-col", className)}>
-      <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-surface">
+      <Link href={href} className="relative block aspect-4/5 overflow-hidden bg-surface">
         <ProductBadge product={product} />
         {brand && (
           <span className="absolute top-3 right-3 z-10 bg-bg/95 px-2.5 py-1.5 font-display text-[9px] font-medium tracking-[0.16em] text-accent-ink uppercase backdrop-blur-sm">
@@ -51,7 +51,7 @@ export function ProductCard({
           sizes={sizes}
           priority={priority}
           className={cn(
-            "transition-[opacity,transform] duration-700 ease-(--ease-luxe) group-hover:scale-[1.03]",
+            "transition-[opacity,transform] duration-700 ease-luxe group-hover:scale-[1.03]",
             hover && "group-hover:opacity-0",
           )}
         />
@@ -60,21 +60,21 @@ export function ProductCard({
             image={hover}
             alt=""
             sizes={sizes}
-            className="scale-[1.03] opacity-0 transition-[opacity,transform] duration-700 ease-(--ease-luxe) group-hover:scale-100 group-hover:opacity-100"
+            className="scale-[1.03] opacity-0 transition-[opacity,transform] duration-700 ease-luxe group-hover:scale-100 group-hover:opacity-100"
           />
         )}
       </Link>
 
       {/* Fixed-height text slots so every card in a row lines up, whatever the copy length */}
       <div className="flex flex-1 flex-col pt-4 text-center md:pt-5">
-        <h3 className="title-caps line-clamp-2 min-h-[2.75em] text-[12px] leading-[1.375] md:text-[13px]">
+        <h3 className="title-caps line-clamp-2 min-h-[2.75em] text-[12px] leading-snug md:text-[13px]">
           <Link href={href} className="transition-colors hover:text-accent-ink">
             {product.title}
           </Link>
         </h3>
         <p
           className={cn(
-            "mt-1 line-clamp-2 min-h-[2.5em] leading-[1.25] text-muted",
+            "mt-1 line-clamp-2 min-h-[2.5em] leading-tight text-muted",
             product.meta.activeComplex ? "serif-italic text-[15px] md:text-base" : "text-[12.5px]",
           )}
         >
@@ -89,7 +89,7 @@ export function ProductCard({
 export function ProductCardSkeleton() {
   return (
     <div aria-hidden className="flex flex-col">
-      <div className="aspect-[4/5] animate-pulse bg-surface" />
+      <div className="aspect-4/5 animate-pulse bg-surface" />
       <div className="mx-auto mt-5 h-3 w-3/4 animate-pulse bg-surface" />
       <div className="mx-auto mt-2 h-3 w-1/2 animate-pulse bg-surface" />
       <div className="mx-auto mt-6 h-3 w-1/4 animate-pulse bg-surface" />

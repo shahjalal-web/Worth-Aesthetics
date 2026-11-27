@@ -33,6 +33,9 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 - ✅ Header logo enlarged (mark 56px / wordmark 40px on desktop; header 96px).
 - ✅ **Sister brand Treasure Coast Peptides**: 2 products (GHK-Cu Copper Peptide Serum $45, Snap-8 Peptide Serum Booster $42 — placeholder prices, tag `tbc`), vendor + tag `brand:treasure-coast`. Own collection `/collections/treasure-coast-peptides`; Worth collections got a `vendor ≠` rule (`scripts/setup-sister-brands.mts`); excluded from home rails, quiz, upsells (`lib/brands.ts`). Brand badge on cards, brand eyebrow + breadcrumb on PDP, JSON-LD brand.
 - ✅ Nav: empty "Sets" replaced by "New" (demo sets hidden); Sets removed from mega menu/footer until real sets exist.
+- ✅ **US shipping live** (owner via Shopify Sidekick; verified with test carts): USPS (3-8 Days) $9.99, FedEx 2nd Day Air (2-3 Days) $14.99, Overnight (1-2 Days) $49.99; the old $70 free-shipping threshold in Shopify is gone.
+- ⛔ **International: no checkout options at all.** Rest of World runs on Shopify Managed Markets ("1 of 9 products supported"): no product has HS code / country of origin, and every weight is 0. Client must choose: keep Managed Markets (need origin + weights; HS 3304.99 skincare, 3401.11 soap) or turn it off and use the flat $49.99 rate. Message sent to client.
+- ℹ️ `scripts/setup-shipping.mts` is ready but unused — the app lacks `read_shipping/write_shipping` (Dev Dashboard release needs a passkey the owner doesn't have). Check rates with a Storefront test cart (cartCreate with a delivery address → deliveryGroups.deliveryOptions).
 
 ---
 
