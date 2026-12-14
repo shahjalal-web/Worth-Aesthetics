@@ -14,27 +14,38 @@ import type { Product, ProductCardData } from "@/lib/shopify/types";
 /* Trust strip                                                        */
 /* ------------------------------------------------------------------ */
 export function TrustStrip() {
-  const items = [
+  const items: { icon: typeof SparkIcon; title: string; text: string; href?: string }[] = [
     { icon: MoleculeIcon, title: "Peptide-powered", text: "Multi-peptide complexes in every formula" },
     siteConfig.freeShippingThreshold
       ? { icon: TruckIcon, title: "Complimentary shipping", text: `On US orders over $${siteConfig.freeShippingThreshold}` }
       : { icon: TruckIcon, title: "Fast US delivery", text: "USPS, FedEx 2nd Day Air & Overnight" },
     { icon: LockIcon, title: "Secure checkout", text: "Shop Pay, Apple Pay, Google Pay & PayPal" },
-    { icon: SparkIcon, title: "Considered luxury", text: "Frosted glass & soft-touch cartons" },
+    { icon: SparkIcon, title: "Your routine, simplified", text: "Find your match in 3 quick questions", href: "/pages/routine" },
   ];
   return (
     <section aria-label="Why Worth Aesthetics" className="border-y border-line bg-bg-soft">
       <ul className="container-wa grid grid-cols-2 gap-y-8 py-9 md:py-10 lg:grid-cols-4">
-        {items.map(({ icon: Icon, title, text }, i) => (
+        {items.map(({ icon: Icon, title, text, href }, i) => (
           <li
             key={title}
-            className="flex flex-col items-center gap-3 px-3 text-center lg:flex-row lg:items-start lg:gap-4 lg:text-left lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-line lg:[&:not(:first-child)]:pl-8"
+            className="relative flex flex-col items-center gap-3 px-3 text-center lg:flex-row lg:items-start lg:gap-4 lg:text-left lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-line lg:[&:not(:first-child)]:pl-8"
             data-index={i}
           >
             <Icon className="size-6 shrink-0 text-accent" />
             <div>
-              <p className="label-caps text-[10.5px]">{title}</p>
-              <p className="mt-1.5 text-[13px] leading-snug text-muted">{text}</p>
+              <p className="label-caps text-[10.5px]">
+                {href ? (
+                  <Link href={href} className="transition-colors after:absolute after:inset-0 hover:text-accent-ink">
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-snug text-muted">
+                {text}
+                {href && <ArrowRightIcon className="ml-1.5 inline size-3 text-accent" />}
+              </p>
             </div>
           </li>
         ))}

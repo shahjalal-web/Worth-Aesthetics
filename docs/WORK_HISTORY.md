@@ -26,6 +26,11 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 
 ---
 
+## Session 8 — 2026-12-14 (trust strip)
+
+- ✅ Home trust strip: replaced "Considered luxury — Frosted glass & soft-touch cartons" (client asked to swap it) with "Your routine, simplified — Find your match in 3 quick questions", linking to `/pages/routine` (whole item clickable)
+- ⏳ Still pending: client repo URL, international shipping decision (Managed Markets vs flat $49.99), Treasure Coast prices/logo, real prices
+
 ## Session 7 — 2026-11-27 (client feedback round)
 - ✅ Client: payments + tax done. **Shipping rates** (USPS 3–8 days $9.99 · FedEx 2nd Day Air 2–3 days $14.99 · Overnight 1–2 days $49.99 · International $49.99) — owner enters them in Shopify admin (app has no `write_shipping` scope).
 - ✅ **Free shipping removed** everywhere (client's rates have none): `siteConfig.freeShippingThreshold = null` (+ `shippingRates`, `shippingSummary()`, `shippingRateList()`); cart shows "US shipping from $9.99" instead of the progress bar; PDP, trust strip, benefits, FAQ, shipping-policy fallback updated. Shopify announcement + FAQ metaobjects updated via `scripts/update-shipping-copy.mts`. Setting a number in the config restores all free-shipping UI.
