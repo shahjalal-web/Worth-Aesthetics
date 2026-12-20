@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -16,26 +16,26 @@ import { jsonLd, organizationJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+// Self-hosted (Google Fonts, SIL OFL) so builds never depend on fetching fonts at build time.
+const inter = localFont({
+  src: [{ path: "./fonts/inter-latin-var.woff2", weight: "300 500", style: "normal" }],
   variable: "--font-inter",
   display: "swap",
+  fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const montserrat = localFont({
+  src: [{ path: "./fonts/montserrat-latin-var.woff2", weight: "500 600", style: "normal" }],
   variable: "--font-montserrat",
   display: "swap",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["italic"],
+const cormorant = localFont({
+  src: [{ path: "./fonts/cormorant-garamond-italic-latin-var.woff2", weight: "400 500", style: "italic" }],
   variable: "--font-cormorant",
   display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 export const metadata: Metadata = {

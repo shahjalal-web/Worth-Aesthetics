@@ -39,6 +39,12 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 - ⏳ Confirm with a real affiliate link + test order that the order shows in GoAffPro (Orders). If it doesn't, ask GoAffPro support whether they read `__ref` note attributes for headless orders.
 - ℹ️ Client questions answered: GoAffPro coupons are Shopify discount codes (work at checkout automatically); barcodes optional in Shopify (needed for Amazon/eBay/TikTok matching); marketplaces connect through their Shopify sales-channel apps, unaffected by headless.
 
+## Session 9 — 2026-12-20 (DNS incident, build fix)
+
+- ⛔→✅ Live site went down: while installing GoAffPro the client let Shopify take over the domain (apex A → 23.227.38.65, www → shops.myshopify.com). Fixed by client restoring GoDaddy DNS: apex A `76.76.21.21`, www CNAME `cname.vercel-dns.com`; `checkout` stays CNAME `shops.myshopify.com`. Never connect worthaesthetics.com/www in Shopify → Domains.
+- ✅ Vercel build failed fetching Inter from Google Fonts (`next/font/google queries have exactly one entry`). Fonts are now self-hosted in `app/fonts/` via `next/font/local` (same latin variable files Google serves), so builds no longer need network access for fonts.
+- ⏳ GoAffPro: verify end to end with a `?ref=` link + test order once deployed; confirm the order gets the `__ref` note attribute and appears in GoAffPro.
+
 ## Session 8 — 2026-12-14 (trust strip)
 
 - ✅ Home trust strip: replaced "Considered luxury — Frosted glass & soft-touch cartons" (client asked to swap it) with "Your routine, simplified — Find your match in 3 quick questions", linking to `/pages/routine` (whole item clickable)
