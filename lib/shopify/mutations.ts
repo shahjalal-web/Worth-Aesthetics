@@ -8,8 +8,8 @@ const userErrors = `
 `;
 
 export const createCartMutation = /* GraphQL */ `
-  mutation createCart($lines: [CartLineInput!]) {
-    cartCreate(input: { lines: $lines }) {
+  mutation createCart($lines: [CartLineInput!], $attributes: [AttributeInput!], $discountCodes: [String!]) {
+    cartCreate(input: { lines: $lines, attributes: $attributes, discountCodes: $discountCodes }) {
       cart {
         ...cart
       }
@@ -76,4 +76,28 @@ export const updateBuyerIdentityMutation = /* GraphQL */ `
       ${userErrors}
     }
   }
+`;
+
+export const updateCartAttributesMutation = /* GraphQL */ `
+  mutation updateCartAttributes($cartId: ID!, $attributes: [AttributeInput!]!) {
+    cartAttributesUpdate(cartId: $cartId, attributes: $attributes) {
+      cart {
+        ...cart
+      }
+      ${userErrors}
+    }
+  }
+  ${cartFragment}
+`;
+
+export const updateCartDiscountCodesMutation = /* GraphQL */ `
+  mutation updateCartDiscountCodes($cartId: ID!, $discountCodes: [String!]!) {
+    cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $discountCodes) {
+      cart {
+        ...cart
+      }
+      ${userErrors}
+    }
+  }
+  ${cartFragment}
 `;

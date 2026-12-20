@@ -26,6 +26,19 @@ npx tsx scripts/screenshot.mts http://localhost:3000/ <outDir> light|dark   # vi
 
 ---
 
+## Session 9 — 2026-12-20 (GoAffPro affiliate tracking, DNS incident)
+
+- ℹ️ Client broke the live site while installing GoAffPro (connected the main domain in Shopify → GoDaddy apex/www pointed to Shopify). Client restored the records; site is back (apex 308 → www on Vercel).
+- ⚠️ **Leftover:** apex `worthaesthetics.com` still has an **AAAA (IPv6) record `2620:127:f00f:5::` (Shopify)**. IPv6 visitors typing the bare domain can still hit Shopify. Client must delete it in GoDaddy DNS (Vercel needs no AAAA).
+- ✅ **GoAffPro headless integration** (store is already registered with GoAffPro; loader config confirms `integration: shopify`, `cart_level_tracking`):
+  - `components/consent/analytics-loader.tsx`: loads `api.goaffpro.com/loader.js?shop=nsierw-g1.myshopify.com` after **marketing** consent. Referral params on the landing URL are remembered while consent is pending and restored before the loader runs.
+  - `app/cart/update.js/route.ts`: theme-compatible endpoint the loader posts to → `cartAttributesUpdate` (`__ref`, `__visit_id`, `__sub_id` only) and affiliate discount → `cartDiscountCodesUpdate`.
+  - `app/discount/[code]/route.ts`: Shopify-style `/discount/CODE?redirect=/path` links (and the loader's fetch) → code applied to the bag + `dcode` cookie.
+  - `components/cart/actions.ts`: a new bag is created with the referral attributes / affiliate code from the loader's cookies (`lib/affiliate/goaffpro.ts`).
+  - Verified locally on a production build: `/?ref=…` → consent on another page → add to bag → Shopify cart has `__ref`; discount link adds the code; no console errors.
+- ⏳ Confirm with a real affiliate link + test order that the order shows in GoAffPro (Orders). If it doesn't, ask GoAffPro support whether they read `__ref` note attributes for headless orders.
+- ℹ️ Client questions answered: GoAffPro coupons are Shopify discount codes (work at checkout automatically); barcodes optional in Shopify (needed for Amazon/eBay/TikTok matching); marketplaces connect through their Shopify sales-channel apps, unaffected by headless.
+
 ## Session 8 — 2026-12-14 (trust strip)
 
 - ✅ Home trust strip: replaced "Considered luxury — Frosted glass & soft-touch cartons" (client asked to swap it) with "Your routine, simplified — Find your match in 3 quick questions", linking to `/pages/routine` (whole item clickable)

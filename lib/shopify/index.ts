@@ -9,6 +9,8 @@ import {
   removeFromCartMutation,
   updateCartLinesMutation,
   updateCartNoteMutation,
+  updateCartAttributesMutation,
+  updateCartDiscountCodesMutation,
   updateBuyerIdentityMutation,
 } from "./mutations";
 import {
@@ -575,10 +577,19 @@ export async function getCart(cartId: string | undefined): Promise<Cart | undefi
   }
 }
 
-export async function createCart(lines?: { merchandiseId: string; quantity: number }[]) {
+export type CartAttribute = { key: string; value: string };
+
+export async function createCart(
+  lines?: { merchandiseId: string; quantity: number }[],
+  extras: { attributes?: CartAttribute[]; discountCodes?: string[] } = {},
+) {
   const data = await shopifyFetch<{ cartCreate: CartPayload }>({
     query: createCartMutation,
-    variables: { lines },
+    variables: {
+      lines,
+      attributes: extras.attributes?.length ? extras.attributes : undefined,
+      discountCodes: extras.discountCodes?.length ? extras.discountCodes : undefined,
+    },
   });
   return unwrapCart(data.cartCreate);
 }
@@ -613,6 +624,55 @@ export async function updateCartNote(cartId: string, note: string) {
     variables: { cartId, note },
   });
   return unwrapCart(data.cartNoteUpdate);
+}
+
+/** Sets (or, with an empty value, clears) cart attributes. Other attributes on the cart are kept. */
+export async function updateCartAttributes(cartId: string, attributes: CartAttribute[]) {
+  const current = await shopifyFetch<{ cart: { attributes: CartAttribute[] } | null }>({
+    query: /* GraphQL */ `
+      query cartAttributes($cartId: ID!) {
+        cart(id: $cartId) {
+          attributes {
+            key
+            value
+          }
+        }
+      }
+    `,
+    variables: { cartId },
+  });
+  if (!current.cart) return undefined;
+  const merged = new Map(current.cart.attributes.map((a) => [a.key, a.value ?? ""]));
+  for (const a of attributes) merged.set(a.key, a.value);
+  const data = await shopifyFetch<{ cartAttributesUpdate: CartPayload }>({
+    query: updateCartAttributesMutation,
+    variables: { cartId, attributes: [...merged].filter(([, v]) => v).map(([key, value]) => ({ key, value })) },
+  });
+  return unwrapCart(data.cartAttributesUpdate);
+}
+
+/** Adds a discount code to the cart, keeping codes already applied. Shopify validates the code. */
+export async function addCartDiscountCode(cartId: string, code: string) {
+  const current = await shopifyFetch<{ cart: { discountCodes: { code: string }[] } | null }>({
+    query: /* GraphQL */ `
+      query cartDiscountCodes($cartId: ID!) {
+        cart(id: $cartId) {
+          discountCodes {
+            code
+          }
+        }
+      }
+    `,
+    variables: { cartId },
+  });
+  if (!current.cart) return undefined;
+  const codes = current.cart.discountCodes.map((d) => d.code);
+  if (codes.some((c) => c.toLowerCase() === code.toLowerCase())) return undefined;
+  const data = await shopifyFetch<{ cartDiscountCodesUpdate: CartPayload }>({
+    query: updateCartDiscountCodesMutation,
+    variables: { cartId, discountCodes: [...codes, code] },
+  });
+  return unwrapCart(data.cartDiscountCodesUpdate);
 }
 
 export type { Money };

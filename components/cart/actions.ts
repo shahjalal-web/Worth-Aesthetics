@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { z } from "zod";
+import { affiliateFromCookies } from "@/lib/affiliate/goaffpro";
 import { getSession } from "@/lib/customer/auth";
 import {
   addToCart,
@@ -49,7 +50,7 @@ export async function addLinesAction(input: { merchandiseId: string; quantity: n
     const cartId = await currentCartId();
     const existing = cartId ? await getCart(cartId) : undefined;
     const lines = parsed.data;
-    const cart = existing?.id ? await addToCart(existing.id, lines) : await createCart(lines);
+    const cart = existing?.id ? await addToCart(existing.id, lines) : await createCart(lines, affiliateFromCookies(await cookies()));
     if (cart.id && cart.id !== cartId) {
       await setCartCookie(cart.id);
       // New cart for a signed-in customer → attach identity so the order lands in their account.
